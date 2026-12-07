@@ -1,80 +1,47 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Menú móvil
-    const menuBtn = document.querySelector('.menu-btn');
-    const navLinks = document.querySelector('.nav-links');
+const root = document.documentElement;
+const themeToggle = document.querySelector('.theme-toggle');
+const themeValue = document.querySelector('.theme-toggle__value');
+const contactForm = document.getElementById('contact-form');
 
-    menuBtn.addEventListener('click', () => {
-        navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
-    });
+const STORAGE_KEY = 'theme';
 
-    // Botón de modo oscuro
-    const darkToggle = document.querySelector('.dark-toggle');
-    if (darkToggle) {
-        // Verificar si hay una preferencia guardada
-        if (localStorage.getItem('darkMode') === 'enabled') {
-            document.body.classList.add('dark-mode');
-            darkToggle.textContent = '☀️'; // Cambiar a sol si está en modo oscuro
+function applyTheme(theme, persist) {
+    const isDark = theme === 'dark';
+
+    root.dataset.theme = theme;
+
+    if (persist) {
+        localStorage.setItem(STORAGE_KEY, theme);
+    }
+
+    if (themeToggle) {
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+    }
+
+    if (themeValue) {
+        themeValue.textContent = isDark ? 'Oscuro' : 'Claro';
+    }
+}
+
+applyTheme(root.dataset.theme || 'light', false);
+
+if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!document.startViewTransition || reduceMotion) {
+            applyTheme(next, true);
+            return;
         }
 
-        // Manejar el clic en el botón
-        darkToggle.addEventListener('click', () => {
-            document.body.classList.toggle('dark-mode');
-            
-            // Guardar la preferencia del usuario
-            if (document.body.classList.contains('dark-mode')) {
-                localStorage.setItem('darkMode', 'enabled');
-                darkToggle.textContent = '☀️';
-            } else {
-                localStorage.setItem('darkMode', 'disabled');
-                darkToggle.textContent = '🌙';
-            }
-        });
-    }
-
-    // Navegación suave
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                window.scrollTo({
-                    top: target.offsetTop - 70,
-                    behavior: 'smooth'
-                });
-                // Cerrar menú móvil si está abierto
-                if (window.innerWidth <= 768) {
-                    navLinks.style.display = 'none';
-                }
-            }
-        });
+        document.startViewTransition(() => applyTheme(next, true));
     });
+}
 
-    // Formulario de contacto
-    const contactForm = document.getElementById('contact-form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            // Aquí puedes agregar la lógica para enviar el formulario
-            alert('¡Gracias por tu mensaje! Te contactaré pronto.');
-            contactForm.reset();
-        });
-    }
-
-    // Animación de aparición al hacer scroll
-    const observerOptions = {
-        threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll('section').forEach(section => {
-        section.classList.add('fade-in');
-        observer.observe(section);
+if (contactForm) {
+    contactForm.addEventListener('submit', (event) => {
+        // TODO(T3): deliver the message through Netlify Forms or a mail endpoint.
+        event.preventDefault();
     });
-});
+}
