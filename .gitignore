@@ -22,3 +22,6 @@ Thumbs.db
 dist/
 build/
 *.log
+
+# Logbook local de trabajo (no se publica)
+odd/
