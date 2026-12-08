@@ -294,30 +294,6 @@ ol {
 }
 
 /* ==========================================================================
-   Plate
-   ========================================================================== */
-
-.plate {
-    margin: 0;
-    padding: clamp(1.5rem, 4vw, 2.5rem) var(--gutter) clamp(2.5rem, 6vw, 4rem);
-    border-bottom: 1px solid var(--rule);
-}
-
-.plate img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--rule);
-}
-
-.plate figcaption {
-    max-width: 58ch;
-    margin-top: 0.85rem;
-    font-size: var(--fs-sm);
-    color: var(--muted);
-}
-
-/* ==========================================================================
    Sections
    ========================================================================== */
 
@@ -460,6 +436,14 @@ ol {
 .project__text {
     max-width: 62ch;
     text-wrap: pretty;
+}
+
+.project__shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1.25rem;
+    border: 1px solid var(--rule);
 }
 
 .project__links {
