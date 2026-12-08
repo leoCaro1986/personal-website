@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Leonardo Caro — Full Stack Developer</title>
+    <title>Leonardo Caro — Desarrollador Full Stack</title>
     <meta name="description" content="Portafolio de Leonardo Caro, desarrollador Full Stack. Sistemas de gestión, APIs y aplicaciones web.">
-    <meta name="theme-color" content="#f4f1ea">
+    <meta name="theme-color" content="#f2f3ef">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
     <link rel="stylesheet" href="styles.css">
     <script>
         (() => {
@@ -25,10 +25,10 @@
         <nav class="rail" aria-label="Índice del documento">
             <a class="rail__mark" href="#contenido">LC</a>
             <ol class="rail__index">
-                <li><a href="#perfil"><span>01</span>Perfil</a></li>
-                <li><a href="#stack"><span>02</span>Stack</a></li>
-                <li><a href="#trabajo"><span>03</span>Trabajo</a></li>
-                <li><a href="#contacto"><span>04</span>Contacto</a></li>
+                <li><a href="#perfil">Perfil</a></li>
+                <li><a href="#stack">Stack</a></li>
+                <li><a href="#trabajo">Trabajo</a></li>
+                <li><a href="#contacto">Contacto</a></li>
             </ol>
             <button class="theme-toggle" type="button" aria-pressed="false">
                 <span class="theme-toggle__label">Tema</span>
@@ -67,9 +67,13 @@
                 </dl>
             </header>
 
+            <figure class="plate">
+                <img src="assets/work/finanzas.png" alt="Panel de Finanzas Personales con el resumen de ingresos, gastos, ahorros y balance de diciembre de 2026, el formulario de nuevo movimiento y la lista de movimientos por miembro." width="1280" height="1012" loading="lazy">
+                <figcaption>Finanzas Personales en uso: movimientos de diciembre con sus miembros y categorías. Los importes son datos de demostración.</figcaption>
+            </figure>
+
             <section id="perfil" class="section">
                 <div class="section__head">
-                    <span class="section__num">01</span>
                     <h2>Perfil</h2>
                 </div>
                 <div class="prose">
@@ -81,7 +85,6 @@
 
             <section id="stack" class="section">
                 <div class="section__head">
-                    <span class="section__num">02</span>
                     <h2>Stack</h2>
                 </div>
                 <div class="stack">
@@ -125,7 +128,6 @@
 
             <section id="trabajo" class="section">
                 <div class="section__head">
-                    <span class="section__num">03</span>
                     <h2>Trabajo</h2>
                 </div>
                 <div class="work">
@@ -138,8 +140,8 @@
                         <div class="project__body">
                             <p class="project__text">Aplicación web para la gestión de citas en clínicas veterinarias, con registro de pacientes y seguimiento de historias clínicas.</p>
                             <ul class="project__links">
-                                <li><a href="https://dazzling-lollipop-327fb0.netlify.app" target="_blank" rel="noopener noreferrer">Demo</a></li>
-                                <li><a href="https://github.com/leoCaro1986/citas-veterinarias-2" target="_blank" rel="noopener noreferrer">Código</a></li>
+                                <li><a href="https://dazzling-lollipop-327fb0.netlify.app" target="_blank" rel="noopener noreferrer">Ver demo</a></li>
+                                <li><a href="https://github.com/leoCaro1986/citas-veterinarias-2" target="_blank" rel="noopener noreferrer">Ver código</a></li>
                             </ul>
                         </div>
                     </details>
@@ -153,7 +155,7 @@
                         <div class="project__body">
                             <p class="project__text">Sistema de gestión de biblioteca desarrollado con programación reactiva en Java, permitiendo el préstamo y devolución de libros.</p>
                             <ul class="project__links">
-                                <li><a href="https://github.com/leoCaro1986/bibliotecaReactiva" target="_blank" rel="noopener noreferrer">Código</a></li>
+                                <li><a href="https://github.com/leoCaro1986/bibliotecaReactiva" target="_blank" rel="noopener noreferrer">Ver código</a></li>
                             </ul>
                         </div>
                     </details>
@@ -167,7 +169,7 @@
                         <div class="project__body">
                             <p class="project__text">API REST para gestión de biblioteca desarrollada con Spring Boot, incluyendo autenticación y autorización.</p>
                             <ul class="project__links">
-                                <li><a href="https://github.com/leoCaro1986/bibliotecaSpringBoot" target="_blank" rel="noopener noreferrer">Código</a></li>
+                                <li><a href="https://github.com/leoCaro1986/bibliotecaSpringBoot" target="_blank" rel="noopener noreferrer">Ver código</a></li>
                             </ul>
                         </div>
                     </details>
@@ -181,7 +183,7 @@
                         <div class="project__body">
                             <p class="project__text">Aplicación web para tomar notas con autenticación de usuarios y almacenamiento en la nube utilizando Firebase.</p>
                             <ul class="project__links">
-                                <li><a href="https://github.com/leoCaro1986/AppNotasFirebase20202" target="_blank" rel="noopener noreferrer">Código</a></li>
+                                <li><a href="https://github.com/leoCaro1986/AppNotasFirebase20202" target="_blank" rel="noopener noreferrer">Ver código</a></li>
                             </ul>
                         </div>
                     </details>
@@ -206,7 +208,7 @@
                         <div class="project__body">
                             <p class="project__text">Aplicación de escritorio local-first para finanzas personales y familiares: ingresos, gastos y ahorros, vistas mensuales y anuales, metas de ahorro, atribución por miembro y exportación a CSV para Excel. Sin cuenta ni nube: SQLite local, backend en Rust y 45 tests automatizados (29 de Rust, 16 de Vitest). Se distribuye como instalador NSIS de Windows.</p>
                             <ul class="project__links">
-                                <li><a href="https://github.com/leoCaro1986/personal-finance" target="_blank" rel="noopener noreferrer">Código</a></li>
+                                <li><a href="https://github.com/leoCaro1986/personal-finance" target="_blank" rel="noopener noreferrer">Ver código</a></li>
                             </ul>
                         </div>
                     </details>
@@ -215,7 +217,6 @@
 
             <section id="contacto" class="section section--inset">
                 <div class="section__head">
-                    <span class="section__num">04</span>
                     <h2>Contacto</h2>
                 </div>
                 <div class="contact">
@@ -234,22 +235,10 @@
                         </li>
                     </ul>
 
-                    <form id="contact-form" class="form">
-                        <div class="field">
-                            <label for="field-name">Nombre</label>
-                            <input id="field-name" name="name" type="text" autocomplete="name" required>
-                        </div>
-                        <div class="field">
-                            <label for="field-email">Email</label>
-                            <input id="field-email" name="email" type="email" autocomplete="email" required>
-                        </div>
-                        <div class="field">
-                            <label for="field-message">Mensaje</label>
-                            <textarea id="field-message" name="message" rows="5" required></textarea>
-                        </div>
-                        <button type="submit" disabled>Enviar mensaje</button>
-                        <p class="form__note">Envío pendiente de conectar. Mientras tanto, escribime a <a href="mailto:leocv0205@gmail.com">leocv0205@gmail.com</a>.</p>
-                    </form>
+                    <div class="contact__action">
+                        <a class="cta" href="mailto:leocv0205@gmail.com">Escribir un mensaje</a>
+                        <p class="contact__note">Respondo a la brevedad. También podés descargar el CV desde la portada.</p>
+                    </div>
                 </div>
             </section>
 
